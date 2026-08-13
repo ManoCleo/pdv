@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pagamento da O.S.</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            background: #f4f6f9;
+
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            color: #263238;
+
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+            padding: 30px 20px;
+
+        }
+
+
+        /* =====================================================
+           CABEÇALHO
+        ===================================================== */
+
+        .topo {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .titulo h1 {
+
+            margin: 0;
+
+            font-size: 28px;
+
+            color: #1f2937;
+
+        }
+
+
+        .titulo p {
+
+            margin: 6px 0 0;
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+        }
+
+
+        .btn-voltar {
+
+            text-decoration: none;
+
+            background: #ffffff;
+
+            color: #374151;
+
+            border: 1px solid #d9dee5;
+
+            padding: 11px 18px;
+
+            border-radius: 8px;
+
+            font-weight: 600;
+
+            transition: 0.2s;
+
+        }
+
+
+        .btn-voltar:hover {
+
+            background: #f1f3f5;
+
+        }
+
+
+        /* =====================================================
+           PAINEL
+        ===================================================== */
+
+        .painel {
+
+            background: #ffffff;
+
+            border-radius: 15px;
+
+            border: 1px solid #e4e8ec;
+
+            box-shadow:
+
+                0 5px 20px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.07
+                );
+
+            overflow: hidden;
+
+        }
+
+
+        .painel-titulo {
+
+            padding: 20px 25px;
+
+            border-bottom: 1px solid #edf0f2;
+
+            background: #ffffff;
+
+        }
+
+
+        .painel-titulo h2 {
+
+            margin: 0;
+
+            font-size: 20px;
+
+            color: #1f2937;
+
+        }
+
+
+        .painel-titulo p {
+
+            margin: 5px 0 0;
+
+            color: #6b7280;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
+           INFORMAÇÕES DA O.S.
+        ===================================================== */
+
+        .informacoes {
+
+            display: grid;
+
+            grid-template-columns:
+
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap: 15px;
+
+            padding: 22px 25px;
+
+            background: #f8fafc;
+
+            border-bottom: 1px solid #e5e7eb;
+
+        }
+
+
+        .info {
+
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 10px;
+
+            padding: 14px 16px;
+
+        }
+
+
+        .info-label {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: #6b7280;
+
+            font-weight: 600;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .info-valor {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #1f2937;
+
+        }
+
+
+        /* =====================================================
+           RESUMO FINANCEIRO
+        ===================================================== */
+
+        .resumo {
+
+            display: grid;
+
+            grid-template-columns:
+
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap: 15px;
+
+            padding: 25px;
+
+        }
+
+
+        .resumo-card {
+
+            padding: 18px;
+
+            border-radius: 11px;
+
+            border: 1px solid #e5e7eb;
+
+            background: #ffffff;
+
+        }
+
+
+        .resumo-card .label {
+
+            display: block;
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .resumo-card .valor {
+
+            font-size: 23px;
+
+            font-weight: 750;
+
+        }
+
+
+        .valor-total {
+
+            color: #1d4ed8;
+
+        }
+
+
+        .valor-pago {
+
+            color: #15803d;
+
+        }
+
+
+        .valor-saldo {
+
+            color: #b91c1c;
+
+        }
+
+
+        /* =====================================================
+           FORMULÁRIO
+        ===================================================== */
+
+        .formulario {
+
+            padding: 0 25px 25px;
+
+        }
+
+
+        .formulario-titulo {
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            color: #1f2937;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .campo {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .campo label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 14px;
+
+            font-weight: 650;
+
+            color: #374151;
+
+        }
+
+
+        .campo input {
+
+            width: 100%;
+
+            height: 50px;
+
+            padding: 0 15px;
+
+            border-radius: 9px;
+
+            border: 1px solid #d5dae0;
+
+            font-family: inherit;
+
+            font-size: 18px;
+
+            outline: none;
+
+        }
+
+
+        .campo input:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+
+                0 0 0 3px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    0.10
+                );
+
+        }
+
+
+        .ajuda {
+
+            margin-top: 6px;
+
+            font-size: 12px;
+
+            color: #6b7280;
+
+        }
+
+
+        /* =====================================================
+           BOTÕES
+        ===================================================== */
+
+        .botoes {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 22px;
+
+        }
+
+
+        .btn {
+
+            height: 48px;
+
+            border-radius: 9px;
+
+            padding: 0 22px;
+
+            border: none;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            display: inline-flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            transition: 0.2s;
+
+        }
+
+
+        .btn-confirmar {
+
+            flex: 1;
+
+            background: #16a34a;
+
+            color: #ffffff;
+
+        }
+
+
+        .btn-confirmar:hover {
+
+            background: #15803d;
+
+        }
+
+
+        .btn-cancelar {
+
+            background: #f3f4f6;
+
+            color: #374151;
+
+            border: 1px solid #d9dee5;
+
+        }
+
+
+        .btn-cancelar:hover {
+
+            background: #e5e7eb;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVO
+        ===================================================== */
+
+        @media (
+            max-width: 700px
+        ) {
+
+            .topo {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+
+            }
+
+
+            .informacoes {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .resumo {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .botoes {
+
+                flex-direction: column;
+
+            }
+
+
+            .btn {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =====================================================
+         CABEÇALHO
+    ====================================================== -->
+
+    <div class="topo">
+
+        <div class="titulo">
+
+            <h1>
+                Pagamento da O.S.
+            </h1>
+
+            <p>
+                Registre um pagamento referente à Ordem de Serviço
+            </p>
+
+        </div>
+
+
+        <a
+            href="/os/editar/{{ os['id'] }}"
+            class="btn-voltar"
+        >
+            ← Voltar para O.S.
+        </a>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         PAINEL
+    ====================================================== -->
+
+    <div class="painel">
+
+
+        <div class="painel-titulo">
+
+            <h2>
+                Ordem de Serviço Nº {{ os['id'] }}
+            </h2>
+
+            <p>
+                Confira os valores antes de registrar o pagamento.
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             INFORMAÇÕES
+        ================================================== -->
+
+        <div class="informacoes">
+
+
+            <div class="info">
+
+                <span class="info-label">
+                    Equipamento
+                </span>
+
+                <span class="info-valor">
+
+                    {{ os['equipamento'] or '-' }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info">
+
+                <span class="info-label">
+                    Marca
+                </span>
+
+                <span class="info-valor">
+
+                    {{ os['marca'] or '-' }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info">
+
+                <span class="info-label">
+                    Modelo
+                </span>
+
+                <span class="info-valor">
+
+                    {{ os['modelo'] or '-' }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info">
+
+                <span class="info-label">
+                    Status
+                </span>
+
+                <span class="info-valor">
+
+                    {{ os['status'] or '-' }}
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             RESUMO
+        ================================================== -->
+
+        <div class="resumo">
+
+
+            <div class="resumo-card">
+
+                <span class="label">
+                    VALOR TOTAL
+                </span>
+
+                <div class="valor valor-total">
+
+                    R$
+                    {{ "%.2f"|format(os['valor_total'] or 0)|replace(".", ",") }}
+
+                </div>
+
+            </div>
+
+
+
+            <div class="resumo-card">
+
+                <span class="label">
+                    TOTAL JÁ PAGO
+                </span>
+
+                <div class="valor valor-pago">
+
+                    R$
+                    {{ "%.2f"|format(os['valor_pago'] or 0)|replace(".", ",") }}
+
+                </div>
+
+            </div>
+
+
+
+            <div class="resumo-card">
+
+                <span class="label">
+                    SALDO PENDENTE
+                </span>
+
+                <div class="valor valor-saldo">
+
+                    R$
+                    {{ "%.2f"|format(os['saldo_pendente'] or 0)|replace(".", ",") }}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FORMULÁRIO
+        ================================================== -->
+
+        <form
+            method="POST"
+            action="/os/pagamento/{{ os['id'] }}"
+            class="formulario"
+            onsubmit="return validarPagamento();"
+        >
+
+
+            <div class="formulario-titulo">
+
+                Registrar novo pagamento
+
+            </div>
+
+
+
+            <div class="campo">
+
+                <label for="valor">
+
+                    Valor do pagamento
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="valor"
+                    name="valor"
+                    placeholder="0,00"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    required
+                    oninput="formatarMoeda(this)"
+                >
+
+
+                <div class="ajuda">
+
+                    Informe somente o valor que o cliente está pagando agora.
+
+                </div>
+
+            </div>
+
+
+
+            <div class="botoes">
+
+
+                <a
+                    href="/os/editar/{{ os['id'] }}"
+                    class="btn btn-cancelar"
+                >
+                    Cancelar
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-confirmar"
+                >
+                    ✓ Confirmar pagamento
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+    /* =========================================================
+       FORMATAÇÃO DE MOEDA
+    ========================================================= */
+
+    function formatarMoeda(campo) {
+
+        let valor = campo.value;
+
+        valor = valor.replace(
+            /\D/g,
+            ""
+        );
+
+
+        if (!valor) {
+
+            campo.value = "";
+
+            return;
+
+        }
+
+
+        valor = (
+            parseInt(valor, 10) / 100
+        ).toFixed(2);
+
+
+        campo.value = valor.replace(
+            ".",
+            ","
+        );
+
+    }
+
+
+
+    /* =========================================================
+       VALIDAÇÃO DO PAGAMENTO
+    ========================================================= */
+
+    function validarPagamento() {
+
+        const campo =
+            document.getElementById("valor");
+
+
+        let texto =
+            campo.value
+                .replace(/\./g, "")
+                .replace(",", ".");
+
+
+        let valor =
+            parseFloat(texto);
+
+
+        const saldo =
+            parseFloat(
+                "{{ os['saldo_pendente'] or 0 }}"
+            );
+
+
+        if (
+            isNaN(valor) ||
+            valor <= 0
+        ) {
+
+            alert(
+                "Informe um valor de pagamento válido."
+            );
+
+            campo.focus();
+
+            return false;
+
+        }
+
+
+        if (valor > saldo) {
+
+            const confirmar =
+                confirm(
+                    "O valor informado é maior que o saldo pendente.\n\n" +
+                    "Deseja realmente registrar este pagamento?"
+                );
+
+            if (!confirmar) {
+
+                campo.focus();
+
+                return false;
+
+            }
+
+        }
+
+
+        return true;
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>

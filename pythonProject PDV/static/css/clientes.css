@@ -1,0 +1,30 @@
+.box{
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+}
+
+.form-clientes{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.linha{
+  display:flex;
+  gap:8px;
+}
+
+input{
+  padding:8px;
+  font-size:14px;
+  width:100%;
+}
+
+button{
+  width:120px;
+  padding:8px;
+  margin-top:5px;
+}
+
+

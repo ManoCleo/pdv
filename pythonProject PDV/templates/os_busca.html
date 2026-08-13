@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<h2>Ordem de Serviço</h2>
+
+<form method="get">
+    <input type="text" name="busca" placeholder="Nome ou CPF">
+    <button type="submit">Buscar</button>
+</form>
+
+{% if cliente %}
+    <p><strong>{{ cliente.nome }}</strong></p>
+
+    <a href="/os/nova/{{ cliente.id }}">➕ Nova OS</a>
+    <a href="/os/historico/{{ cliente.id }}">📜 Histórico</a>
+{% else %}
+    <p>Cliente não encontrado</p>
+    <a href="/clientes">➕ Cadastrar Cliente</a>
+{% endif %}
+
+{% endblock %}

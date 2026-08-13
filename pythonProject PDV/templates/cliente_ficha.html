@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<h2>Ficha do Cliente</h2>
+
+<div class="card">
+    <h3>{{ cliente.nome }}</h3>
+    <p><strong>CPF:</strong> {{ cliente.cpf }}</p>
+    <p><strong>Telefone:</strong> {{ cliente.telefone }}</p>
+    <p><strong>Endereço:</strong> {{ cliente.rua }}, {{ cliente.numero }} - {{ cliente.bairro }} - {{ cliente.cidade }}/{{ cliente.estado }}</p>
+</div>
+
+<div class="card">
+    <h3>Total Gasto</h3>
+    <h2 style="color:green">R$ {{ "%.2f"|format(total_gasto) }}</h2>
+</div>
+
+<div class="card">
+    <h3>Histórico de Compras</h3>
+
+    {% if vendas %}
+    <table class="tabela">
+        <tr>
+            <th>Data</th>
+            <th>Pagamento</th>
+            <th>Total</th>
+        </tr>
+        {% for v in vendas %}
+        <tr>
+            <td>{{ v.data }}</td>
+            <td>{{ v.pagamento }}</td>
+            <td>R$ {{ "%.2f"|format(v.total) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Nenhuma compra registrada.</p>
+    {% endif %}
+</div>
+
+<a href="/clientes" class="btn btn-cancelar">Voltar</a>
+
+{% endblock %}

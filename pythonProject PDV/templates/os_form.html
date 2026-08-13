@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<style>
+
+body{
+    background:#f1f5f9 !important;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.card-os{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+    padding:14px;
+
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+
+    font-size:15px;
+
+    text-transform:uppercase;
+
+    transition:.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+textarea{
+    min-height:180px;
+}
+
+.btn-custom{
+
+    padding:12px 18px;
+
+    border:none;
+    border-radius:10px;
+
+    color:white;
+    font-weight:bold;
+
+    text-decoration:none;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:.3s;
+}
+
+.btn-custom:hover{
+
+    transform:translateY(-2px);
+
+    color:white;
+}
+
+.salvar{
+    background:#22c55e;
+}
+
+.cancelar{
+    background:#ef4444;
+}
+
+.pecas{
+    background:#0f172a;
+}
+
+.pagamento{
+    background:#7c3aed;
+}
+
+.whats{
+    background:#16a34a;
+}
+
+</style>
+
+<div class="container mt-4">
+
+<form method="POST">
+
+<div class="card-os">
+
+<h2 class="mb-4">
+
+🛠 ORDEM DE SERVIÇO
+
+{% if os %}
+ #{{ os.id }}
+{% endif %}
+
+</h2>
+
+<div class="grid">
+
+<div>
+
+<label>Status</label>
+
+<select name="status">
+
+<option value="ORÇAMENTO"
+{% if os and os.status == 'ORÇAMENTO' %}selected{% endif %}>
+ORÇAMENTO
+</option>
+
+<option value="AGUARDANDO APROVAÇÃO"
+{% if os and os.status == 'AGUARDANDO APROVAÇÃO' %}selected{% endif %}>
+AGUARDANDO APROVAÇÃO
+</option>
+
+<option value="APROVADO"
+{% if os and os.status == 'APROVADO' %}selected{% endif %}>
+APROVADO
+</option>
+
+<option value="REPROVADO"
+{% if os and os.status == 'REPROVADO' %}selected{% endif %}>
+REPROVADO
+</option>
+
+<option value="PRONTO"
+{% if os and os.status == 'PRONTO' %}selected{% endif %}>
+PRONTO
+</option>
+
+<option value="ENTREGUE"
+{% if os and os.status == 'ENTREGUE' %}selected{% endif %}>
+ENTREGUE
+</option>
+
+<option value="DESCARTADO"
+{% if os and os.status == 'DESCARTADO' %}selected{% endif %}>
+DESCARTADO
+</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Equipamento</label>
+
+<input
+type="text"
+name="equipamento"
+required
+value="{{ os.equipamento if os else '' }}">
+
+</div>
+
+<div>
+
+<label>Marca</label>
+
+<input
+type="text"
+name="marca"
+value="{{ os.marca if os else '' }}">
+
+</div>
+
+<div>
+
+<label>Modelo</label>
+
+<input
+type="text"
+name="modelo"
+value="{{ os.modelo if os else '' }}">
+
+</div>
+
+<div>
+
+<label>Série</label>
+
+<input
+type="text"
+name="serie"
+value="{{ os.serie if os else '' }}">
+
+</div>
+
+<div>
+
+<label>Valor Serviço</label>
+
+<input
+type="text"
+name="valor_servico"
+value="{{ os.valor_servico if os else '0' }}">
+
+</div>
+
+<div>
+
+<label>Valor Pago</label>
+
+<input
+type="text"
+name="valor_pago"
+readonly
+value="{{ os.valor_pago if os else '0' }}">
+
+</div>
+
+<div>
+
+<label>Saldo Pendente</label>
+
+<input
+type="text"
+readonly
+value="{{ os.saldo_pendente if os else '0' }}">
+
+</div>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<div>
+
+<label>Defeito</label>
+
+<textarea name="defeito">{{ os.defeito if os else '' }}</textarea>
+
+</div>
+
+<div>
+
+<label>Observação</label>
+
+<textarea name="observacao">{{ os.observacao if os else '' }}</textarea>
+
+</div>
+
+<div>
+
+<label>Observação Interna</label>
+
+<textarea name="interno">{{ os.interno if os else '' }}</textarea>
+
+</div>
+
+<div>
+
+<label>Laudo / Orçamento</label>
+
+<textarea name="laudo">{{ os.laudo if os else '' }}</textarea>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="d-flex gap-2 flex-wrap">
+
+<button
+type="submit"
+class="btn-custom salvar">
+
+💾 SALVAR
+
+</button>
+
+<a
+href="/os"
+class="btn-custom cancelar">
+
+❌ CANCELAR
+
+</a>
+
+{% if os %}
+
+<a
+href="/os/peca/{{ os.id }}"
+class="btn-custom pecas">
+
+🔧 PEÇAS
+
+</a>
+
+<a
+href="/os/pagamento/{{ os.id }}"
+class="btn-custom pagamento">
+
+💰 PAGAMENTO
+
+</a>
+
+{% endif %}
+
+<a
+target="_blank"
+href="https://wa.me/55{{ cliente.telefone|replace('(','')|replace(')','')|replace('-','')|replace(' ','') }}"
+class="btn-custom whats">
+
+📱 WHATSAPP
+
+</a>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}
+
+

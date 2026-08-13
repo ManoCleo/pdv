@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f3f6;
+}
+
+.pdv-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* ===== LADO ESQUERDO ===== */
+.pdv-left {
+    width: 35%;
+    background: #1f2933;
+    color: #fff;
+    padding: 20px;
+}
+
+.pdv-left h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.pdv-left form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pdv-left input,
+.pdv-left button,
+.pdv-left select {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+}
+
+.pdv-left button {
+    background: #22c55e;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pdv-left button:hover {
+    background: #16a34a;
+}
+
+.acoes {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.acoes a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* ===== LADO DIREITO ===== */
+.pdv-right {
+    width: 65%;
+    padding: 20px;
+    background: #ffffff;
+}
+
+.pdv-right h3 {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    background: #e5e7eb;
+    padding: 10px;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+table a {
+    color: red;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* TOTAL GRANDE */
+.total {
+    margin-top: 20px;
+    font-size: 42px;
+    text-align: right;
+    color: #16a34a;
+}
+
+/* FINALIZAR */
+.finalizar {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    font-size: 20px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.finalizar:hover {
+    background: #1d4ed8;
+}
+
+.erro {
+    color: #f87171;
+    margin-top: 10px;
+}
+.form-compacto select {
+    padding: 6px;
+    font-size: 14px;
+}
+}
+.btn-print {
+    padding: 5px 10px;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.btn-finalizar {
+    padding: 5px 8px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+}.topo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #0f172a;
+    padding: 15px;
+    color: white;
+}
+
+.logo {
+    width: 60px;
+    height: auto;
+}
+
+.empresa h1 {
+    margin: 0;
+    font-size: 22px;
+}

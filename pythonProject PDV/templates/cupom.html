@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cupom</title>
+<style>
+body {
+    font-family: monospace;
+    width: 300px;
+    margin: auto;
+}
+h2 {
+    text-align: center;
+}
+hr {
+    border: none;
+    border-top: 1px dashed #000;
+}
+.total {
+    font-weight: bold;
+    font-size: 18px;
+}
+button {
+    margin-top: 20px;
+    padding: 10px;
+}
+</style>
+</head>
+<body onload="window.print()">
+
+<h2>CS TECH</h2>
+<p>Suporte em Informática</p>
+<hr>
+
+<p>Data: {{ venda[1] }}</p>
+<p>Pagamento: {{ venda[3] }}</p>
+<p>Parcelas: {{ venda[4] }}x</p>
+
+<hr>
+
+{% for item in itens %}
+<p>
+{{ item[3] }} <br>
+{{ item[4] }}x R$ {{ "%.2f"|format(item[5]) }}
+</p>
+{% endfor %}
+
+<hr>
+
+<p class="total">
+TOTAL: R$ {{ "%.2f"|format(venda[2]) }}
+</p>
+
+<hr>
+<p>Obrigado pela preferência!</p>
+
+<button onclick="window.print()">Imprimir</button>
+
+</body>
+</html>

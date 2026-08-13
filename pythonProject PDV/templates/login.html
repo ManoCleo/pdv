@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>CS TECH PDV</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Segoe UI';
+    background:#0f172a;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+}
+
+.login-box{
+
+    width:450px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.2);
+}
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+.logo h1{
+
+    font-size:34px;
+
+    color:#0f172a;
+}
+
+.logo p{
+
+    font-size:18px;
+
+    color:#64748b;
+}
+
+label{
+
+    display:block;
+
+    margin-top:20px;
+
+    margin-bottom:8px;
+
+    font-size:18px;
+
+    font-weight:600;
+}
+
+input{
+
+    width:100%;
+
+    padding:16px;
+
+    border:1px solid #cbd5e1;
+
+    border-radius:12px;
+
+    font-size:18px;
+}
+
+button{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+
+    background:#1d4ed8;
+}
+
+.erro{
+
+    background:#fee2e2;
+
+    color:#dc2626;
+
+    padding:12px;
+
+    margin-bottom:15px;
+
+    border-radius:10px;
+
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">
+
+        <h1>CS TECH PDV</h1>
+
+        <p>Sistema de Gestão</p>
+
+    </div>
+
+    {% if erro %}
+    <div class="erro">
+        {{ erro }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Usuário</label>
+
+        <input
+            type="text"
+            name="usuario"
+            required
+        >
+
+        <label>Senha</label>
+
+        <input
+            type="password"
+            name="senha"
+            required
+        >
+
+        <button>
+            ENTRAR
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

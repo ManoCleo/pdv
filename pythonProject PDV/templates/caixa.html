@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<style>
+body {
+    background: #f4f6f9 !important;
+    font-family: 'Segoe UI', sans-serif;
+    color: #334155 !important;
+}
+
+.caixa-container {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.topo-caixa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.topo-caixa h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.busca-box {
+    display: flex;
+    gap: 10px;
+}
+
+.busca-box input {
+    width: 320px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    color: #1e293b;
+}
+
+.busca-box input:focus {
+    outline: none;
+    border: 1px solid #2563eb;
+    background: #fff;
+}
+
+.busca-box button {
+    background: #2563eb;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+}
+
+.busca-box button:hover {
+    background: #1d4ed8;
+}
+
+.tabela-caixa {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabela-caixa th {
+    text-align: left;
+    padding: 14px;
+    font-size: 14px;
+    color: #64748b;
+    border-bottom: 2px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.tabela-caixa td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
+    color: #1e293b;
+}
+
+.tabela-caixa tr:hover {
+    background: #f1f5f9;
+}
+
+.qtd-btn {
+    background: #e2e8f0;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.qtd-btn:hover {
+    background: #cbd5e1;
+}
+
+.total-box {
+    text-align: right;
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 25px;
+    color: #16a34a;
+}
+
+.finalizar-box {
+    margin-top: 25px;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.finalizar-box form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.finalizar-box select,
+.finalizar-box input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #1e293b;
+}
+
+.btn-finalizar {
+    background: #16a34a;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-finalizar:hover {
+    background: #15803d;
+}
+
+.btn-cancelar {
+    background: #ef4444;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+}
+
+.btn-cancelar:hover {
+    background: #dc2626;
+}
+</style>
+
+<div class="caixa-container">
+<div class="card">
+
+<div class="topo-caixa">
+    <h2>🛒 Caixa PDV</h2>
+    <form method="POST" class="busca-box">
+        <input type="text" name="busca" placeholder="Código ou nome do produto" autofocus>
+        <button type="submit">Adicionar</button>
+    </form>
+</div>
+
+<table class="tabela-caixa">
+<tr>
+    <th>Produto</th>
+    <th>Qtd</th>
+    <th>Valor</th>
+    <th>Subtotal</th>
+    <th>Ações</th>
+</tr>
+
+{% for item in carrinho %}
+<tr>
+    <td><strong>{{ item.nome }}</strong></td>
+    <td>
+        <a href="/caixa/diminuir/{{ item.id }}" class="qtd-btn">−</a>
+        {{ item.qtd }}
+        <a href="/caixa/aumentar/{{ item.id }}" class="qtd-btn">+</a>
+    </td>
+    <td>R$ {{ "%.2f"|format(item.valor) }}</td>
+    <td>R$ {{ "%.2f"|format(item.valor * item.qtd) }}</td>
+    <td>
+        <a href="/caixa/remover/{{ item.id }}">❌</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<div class="total-box">
+TOTAL: R$ {{ "%.2f"|format(total) }}
+</div>
+
+{% if carrinho %}
+<div class="finalizar-box">
+<form method="POST" action="/finalizar">
+
+<select name="pagamento" id="pagamento" required onchange="mostrarParcelas()">
+<option value="">Forma de Pagamento</option>
+<option value="DINHEIRO">Dinheiro</option>
+<option value="PIX">PIX</option>
+<option value="CARTAO">Cartão</option>
+</select>
+
+<!-- Parcelamento -->
+<select name="parcelas" id="parcelas" style="display:none;">
+<option value="1">1x sem juros</option>
+<option value="2">2x</option>
+<option value="3">3x</option>
+<option value="4">4x</option>
+<option value="5">5x</option>
+<option value="6">6x</option>
+</select>
+
+<input type="text" name="cpf" placeholder="CPF Cliente">
+
+<select name="imprimir">
+<option value="nao">Não imprimir</option>
+<option value="sim">Imprimir Cupom</option>
+</select>
+
+<button type="submit" class="btn-finalizar">
+💳 Finalizar
+</button>
+
+<a href="/caixa/cancelar" class="btn-cancelar">
+Cancelar
+</a>
+
+</form>
+</div>
+{% endif %}
+
+</div>
+</div>
+
+<script>
+function mostrarParcelas() {
+    var pagamento = document.getElementById("pagamento").value;
+    var parcelas = document.getElementById("parcelas");
+
+    if (pagamento === "CARTAO") {
+        parcelas.style.display = "block";
+    } else {
+        parcelas.style.display = "none";
+    }
+}
+</script>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

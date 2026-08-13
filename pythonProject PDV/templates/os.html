@@ -1,0 +1,418 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<style>
+
+body{
+    background:#f1f5f9 !important;
+    font-family:'Segoe UI', sans-serif;
+}
+
+.topo-os{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.titulo{
+    font-size:32px;
+    font-weight:bold;
+    color:#0f172a;
+}
+
+.card-os{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    overflow:hidden;
+}
+
+.card-busca{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.form-control{
+    height:50px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    text-transform:uppercase;
+}
+
+.btn-custom{
+    border:none;
+    border-radius:12px;
+    padding:10px 18px;
+    font-weight:bold;
+    text-decoration:none;
+    transition:0.2s;
+    display:inline-block;
+}
+
+.btn-custom:hover{
+    transform:scale(1.03);
+}
+
+.btn-nova{
+    background:#22c55e;
+    color:white;
+}
+
+.btn-editar{
+    background:#2563eb;
+    color:white;
+}
+
+.btn-pecas{
+    background:#0f172a;
+    color:white;
+}
+
+.btn-pagamentos{
+    background:#7c3aed;
+    color:white;
+}
+
+.btn-whats{
+    background:#16a34a;
+    color:white;
+}
+
+.table thead{
+    background:#0f172a;
+    color:white;
+}
+
+.table th{
+    padding:16px;
+    text-align:center;
+    vertical-align:middle;
+    font-size:14px;
+}
+
+.table td{
+    padding:16px;
+    text-align:center;
+    vertical-align:middle;
+    font-size:14px;
+}
+
+.table tbody tr:hover{
+    background:#f8fafc;
+}
+
+.badge-status{
+    padding:8px 14px;
+    border-radius:10px;
+    color:white;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.status-aprovado{
+    background:#16a34a;
+}
+
+.status-reprovado{
+    background:#dc2626;
+}
+
+.status-pronto{
+    background:#2563eb;
+}
+
+.status-aguardando{
+    background:#f59e0b;
+}
+
+.status-orcamento{
+    background:#0ea5e9;
+}
+
+.status-entregue{
+    background:#7c3aed;
+}
+
+.status-descartado{
+    background:#475569;
+}
+
+</style>
+
+<div class="container-fluid mt-4">
+
+    <!-- TOPO -->
+    <div class="topo-os">
+
+        <h2 class="titulo">
+
+            ORDENS DE SERVIÇO
+
+        </h2>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a href="/clientes"
+               class="btn-custom btn-nova">
+
+                + CRIAR NOVA O.S
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- BUSCA -->
+    <div class="card-busca">
+
+        <form method="GET"
+              action="/os">
+
+            <div class="row g-3">
+
+                <div class="col-md-10">
+
+                    <input type="text"
+                           name="busca"
+                           class="form-control"
+                           placeholder="BUSCAR CLIENTE"
+                           value="{{ busca }}">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button type="submit"
+                            class="btn-custom btn-pecas w-100">
+
+                        BUSCAR
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- TABELA -->
+    <div class="card-os">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Nº O.S</th>
+                        <th>CLIENTE</th>
+                        <th>EQUIPAMENTO</th>
+                        <th>STATUS</th>
+                        <th>TOTAL</th>
+                        <th>PAGO</th>
+                        <th>PENDENTE</th>
+                        <th>DATA</th>
+                        <th width="500">AÇÕES</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for os in lista %}
+
+                    <tr>
+
+                        <td>
+
+                            <strong>#{{ os.id }}</strong>
+
+                        </td>
+
+                        <td>
+
+                            {{ os.cliente_nome }}
+
+                        </td>
+
+                        <td>
+
+                            {{ os.equipamento }}
+
+                        </td>
+
+                        <td>
+
+                            {% if os.status == 'APROVADO' %}
+
+                                <span class="badge-status status-aprovado">
+                                    {{ os.status }}
+                                </span>
+
+                            {% elif os.status == 'REPROVADO' %}
+
+                                <span class="badge-status status-reprovado">
+                                    {{ os.status }}
+                                </span>
+
+                            {% elif os.status == 'PRONTO' %}
+
+                                <span class="badge-status status-pronto">
+                                    {{ os.status }}
+                                </span>
+
+                            {% elif os.status == 'ORÇAMENTO' %}
+
+                                <span class="badge-status status-orcamento">
+                                    {{ os.status }}
+                                </span>
+
+                            {% elif os.status == 'DESCARTADO' %}
+
+                                <span class="badge-status status-descartado">
+                                    {{ os.status }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge-status status-aguardando">
+                                    {{ os.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            R$ {{ "%.2f"|format(os.valor_total) }}
+
+                        </td>
+
+                        <td>
+
+                            R$ {{ "%.2f"|format(os.valor_pago) }}
+
+                        </td>
+
+                        <td>
+
+                            R$ {{ "%.2f"|format(os.saldo_pendente) }}
+
+                        </td>
+
+                        <td>
+
+                            {{ os.data }}
+
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                <!-- EDITAR -->
+                                <a href="/os/editar/{{ os.id }}"
+                                   class="btn-custom btn-editar">
+
+                                    EDITAR O.S
+
+                                </a>
+
+                                <!-- PEÇAS -->
+                                <a href="/os/editar/{{ os.id }}"
+                                   class="btn-custom btn-pecas">
+
+                                    PEÇAS
+
+                                </a>
+
+                                <!-- PAGAMENTOS -->
+                                <a href="/os/editar/{{ os.id }}"
+                                   class="btn-custom btn-pagamentos">
+
+                                    PAGAMENTOS
+
+                                </a>
+
+                                <!-- WHATSAPP -->
+                                <a target="_blank"
+
+                                   href="https://wa.me/55{{ os.telefone }}"
+
+                                   class="btn-custom btn-whats">
+
+                                    WHATSAPP
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="9"
+                            class="text-center p-5">
+
+                            <h5 class="text-secondary">
+
+                                NENHUMA ORDEM DE SERVIÇO ENCONTRADA
+
+                            </h5>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.querySelectorAll("input").forEach(campo=>{
+
+    campo.addEventListener("input", ()=>{
+
+        campo.value = campo.value.toUpperCase();
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
+
+
+
+
+
+
+

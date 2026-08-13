@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>OS {{ os.id }}</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            color: #000;
+        }
+
+        .container {
+            width: 100%;
+            padding: 20px;
+        }
+
+        .topo {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            margin-bottom: 15px;
+        }
+
+        .topo h2 {
+            margin: 0;
+        }
+
+        .linha {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .box {
+            border: 1px solid #000;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        .box h4 {
+            margin: 0 0 5px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #000;
+        }
+
+        .assinaturas {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .assinatura {
+            width: 45%;
+            text-align: center;
+            border-top: 1px solid #000;
+            padding-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="topo">
+        <h2>ORDEM DE SERVIÇO</h2>
+        <p>CS TECH - Suporte em Informática</p>
+    </div>
+
+    <div class="linha">
+        <strong>OS Nº:</strong> {{ os.id }}
+        <strong>Status:</strong> {{ os.status }}
+    </div>
+
+    <div class="linha">
+        <strong>Cliente:</strong> {{ os.nome }}
+        <strong>Telefone:</strong> {{ os.telefone }}
+    </div>
+
+    <div class="linha">
+        <strong>Endereço:</strong> {{ os.endereco }}
+    </div>
+
+    <div class="box">
+        <h4>Descrição do Equipamento</h4>
+        <p>{{ os.descricao }}</p>
+    </div>
+
+    <div class="box">
+        <h4>Laudo Técnico</h4>
+        <p>{{ os.laudo }}</p>
+    </div>
+
+    <div class="box">
+        <h4>Observações</h4>
+        <p>{{ os.observacao }}</p>
+    </div>
+
+    <div class="linha">
+        <strong>Valor:</strong> R$ {{ "%.2f"|format(os.valor or 0) }}
+    </div>
+
+    <div class="assinaturas">
+        <div class="assinatura">Assinatura do Cliente</div>
+        <div class="assinatura">Responsável Técnico</div>
+    </div>
+
+</div>
+
+</body>
+</html>

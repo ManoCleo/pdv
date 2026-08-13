@@ -1,0 +1,529 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #111827;
+}
+
+/* ================= TOPO ================= */
+.topo {
+    background: #0f172a;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+}
+
+.topo img {
+    height: 42px;
+}
+
+.topo-esq,
+.topo-dir {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ================= MENU ================= */
+.menu {
+    background: #1e293b;
+    padding: 10px 20px;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 16px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* ================= CONTEÚDO ================= */
+main {
+    padding: 25px;
+}
+
+/* ================= CARD PADRÃO ================= */
+.card {
+    background: #fff;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.08);
+}
+
+.card h2 {
+    margin-bottom: 15px;
+    color: #0f172a;
+}
+
+/* ================= FORMULÁRIOS ================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.grid label {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.grid input,
+.grid select,
+.grid textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+}
+
+.grid textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.full {
+    grid-column: span 4;
+}
+
+/* ================= BOTÕES ================= */
+.btn {
+    padding: 9px 16px;
+    font-size: 13px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-salvar {
+    background: #16a34a;
+    color: #fff;
+}
+
+.btn-buscar {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-voltar {
+    background: #64748b;
+    color: #fff;
+}
+
+.btn-cancelar {
+    background: #dc2626;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-editar {
+    background: #0284c7;
+    color: #fff;
+}
+
+.btn-remover {
+    color: #dc2626;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ================= AÇÕES ================= */
+.acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* ================= TABELAS ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background: #1f2937;
+    color: #fff;
+    padding: 10px;
+    font-size: 13px;
+    text-align: left;
+}
+
+td {
+    padding: 9px;
+    font-size: 13px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+/* ================= CAIXA (PDV) ================= */
+.caixa-container {
+    max-width: 1100px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+
+.caixa-container h2 {
+    margin-bottom: 15px;
+}
+
+.caixa-busca {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.caixa-busca input {
+    flex: 1;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 5px;
+    border: 1px solid #cbd5e1;
+}
+
+.caixa-busca button {
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tabela-caixa th {
+    background: #334155;
+}
+
+.caixa-total {
+    text-align: right;
+    font-size: 22px;
+    font-weight: bold;
+    color: #15803d;
+    margin-top: 15px;
+}
+
+.caixa-acoes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* ================= FINANCEIRO ================= */
+.financeiro-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.financeiro-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+.financeiro-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.financeiro-card p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #16a34a;
+}
+/* ================= DASHBOARD ================= */
+
+.titulo-pagina {
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.dash-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-decoration: none;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.2s ease;
+}
+
+.dash-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.dash-card .icon {
+    font-size: 36px;
+}
+
+.dash-card .texto {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ================= CLIENTES ================= */
+
+body, input, button, table {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+input {
+    padding: 12px;
+    font-size: 15px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+table td, table th {
+    font-size: 14px;
+}
+
+.btn-editar {
+    background: #2563eb;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.btn-remover {
+    color: #dc2626;
+    font-size: 18px;
+}
+/* ================= ORDEM DE SERVIÇO (OS) ================= */
+
+.os-container {
+    max-width: 1100px;
+    margin: auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.os-container h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #0f172a;
+}
+
+/* ===== BUSCA OS ===== */
+.os-busca {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.os-busca input,
+.os-busca select {
+    padding: 14px;
+    font-size: 17px;
+    border-radius: 6px;
+    border: 2px solid #cbd5e1;
+}
+
+.os-busca button {
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.os-busca button:hover {
+    background: #1d4ed8;
+}
+
+/* ===== FORM CRIAR / EDITAR OS ===== */
+.os-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.os-form label {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.os-form input,
+.os-form select,
+.os-form textarea {
+    width: 100%;
+    padding: 15px;
+    font-size: 17px;
+    border-radius: 6px;
+    border: 2px solid #cbd5e1;
+}
+
+.os-form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.os-form .full {
+    grid-column: span 2;
+}
+
+/* ===== BOTÕES OS ===== */
+.os-acoes {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.os-acoes .btn-salvar {
+    font-size: 17px;
+    padding: 14px 26px;
+}
+
+.os-acoes .btn-voltar {
+    font-size: 17px;
+    padding: 14px 26px;
+}
+
+/* ===== TABELA OS ===== */
+.os-tabela th {
+    background: #0f172a;
+    font-size: 15px;
+}
+
+.os-tabela td {
+    font-size: 15px;
+    padding: 14px;
+}
+
+/* ===== STATUS ===== */
+.status-orcamento {
+    color: #b45309;
+    font-weight: bold;
+}
+
+.status-manutencao {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.status-pronto {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.status-retirado,
+.status-entregue {
+    color: #0f172a;
+    font-weight: bold;
+}
+
+.status-semconserto {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* ===== BOTÃO WHATSAPP ===== */
+.btn-whatsapp {
+    background: #25d366;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-whatsapp:hover {
+    background: #1ebe5d;
+}
+.btn-whatsapp {
+    background: #22c55e;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-left: 6px;
+    display: inline-block;
+    font-size: 13px;
+}
+
+td .btn {
+    margin-right: 6px;
+    margin-bottom: 4px;
+}
+.btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+}
+
+.btn-whatsapp {
+    background: #22c55e;
+    color: #fff;
+}
+@media print {
+    header, nav, .menu, .btn, .btn-whatsapp {
+        display: none;
+    }
+
+    body {
+        font-size: 14px;
+    }
+}
+
+
+
+
+

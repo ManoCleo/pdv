@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<h2>Ordem de Serviço Nº {{ os.id }}</h2>
+
+<p><strong>Cliente:</strong> {{ os.nome }}</p>
+<p><strong>Telefone:</strong> {{ os.telefone }}</p>
+<p><strong>Descrição:</strong> {{ os.descricao }}</p>
+<p><strong>Laudo:</strong> {{ os.laudo }}</p>
+<p><strong>Status:</strong> {{ os.status }}</p>
+<p><strong>Valor:</strong> R$ {{ os.valor }}</p>
+
+<a href="/os" class="btn">Voltar</a>
+
+{% endblock %}
